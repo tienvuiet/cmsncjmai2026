@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng Sinh Nhật</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            aspect-ratio: 9 / 10;
+            cursor: pointer;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .container:hover {
+            transform: scale(1.03);
+        }
+
+        .photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .photo.active {
+            opacity: 1;
+        }
+
+        .instruction {
+            position: absolute;
+            bottom: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fff;
+            font-size: 18px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            animation: pulse 2s ease-in-out infinite;
+            white-space: nowrap;
+            z-index: 1;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        .letter {
+            position: fixed;
+            width: 90%;
+            max-width: 520px;
+            height: auto;
+            max-height: 90vh;
+            background: white;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            padding: 40px 30px;
+            z-index: 5;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s ease;
+            overflow-y: auto;
+        }
+
+        .letter.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .letter-content {
+            text-align: center;
+        }
+
+        .letter-content h1 {
+            color: #ff6b7a;
+            font-size: 32px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .letter-content .cake {
+            font-size: 60px;
+            margin: 20px 0;
+            animation: bounce 1s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .letter-content p {
+            color: #555;
+            font-size: 17px;
+            line-height: 1.8;
+            margin: 18px 0;
+            text-align: left;
+        }
+
+        .letter-content .emoji-line {
+            font-size: 28px;
+            margin: 30px 0 20px;
+        }
+
+        .letter-content .signature {
+            margin-top: 30px;
+            font-style: italic;
+            color: #ff6b7a;
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: #ff6b7a;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 6;
+        }
+
+        .close-btn:hover {
+            background: #ff4757;
+            transform: rotate(90deg);
+        }
+
+        .bubble {
+            position: fixed;
+            border-radius: 50%;
+            opacity: 0.7;
+            animation: rise 5s ease-in forwards;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(0) translateX(0) scale(0);
+                opacity: 0.8;
+            }
+            50% {
+                opacity: 0.9;
+                transform: translateY(-50vh) translateX(calc(var(--drift) * 30px)) scale(1);
+            }
+            100% {
+                transform: translateY(-120vh) translateX(calc(var(--drift) * 50px)) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            z-index: 10;
+            animation: confetti-fall 3s linear forwards;
+            pointer-events: none;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .letter { padding: 30px 20px; }
+            .letter-content h1 { font-size: 28px; }
+            .letter-content .cake { font-size: 50px; }
+            .letter-content p { font-size: 16px; }
+            .letter-content .emoji-line { font-size: 26px; }
+            .letter-content .signature { font-size: 18px; }
+            .instruction { font-size: 16px; bottom: -50px; }
+            .close-btn { width: 35px; height: 35px; font-size: 20px; }
+        }
+
+        @media (max-width: 480px) {
+            .letter-content h1 { font-size: 24px; }
+            .letter-content .cake { font-size: 45px; }
+            .letter-content p { font-size: 15px; }
+            .letter-content .emoji-line { font-size: 24px; }
+            .letter-content .signature { font-size: 17px; }
+            .instruction { font-size: 14px; bottom: -45px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" onclick="nextStep()">
+        <img src="https://res.cloudinary.com/dgdtw2vlj/image/upload/v1771853614/Screenshot_2026-02-23_203322_ypqlgd.png" alt="Ảnh 1" class="photo active" id="photo1">
+        <img src="https://res.cloudinary.com/dgdtw2vlj/image/upload/v1771853403/Screenshot_2026-02-23_202950_kfmqlg.png" alt="Ảnh 2" class="photo" id="photo2">
+        <img src="https://res.cloudinary.com/dgdtw2vlj/image/upload/v1771853334/Screenshot_2026-02-23_202843_b18cyj.png" alt="Ảnh 3" class="photo" id="photo3">
+        <div class="instruction" id="instruction">👆 Nhấn vào ảnh để tiếp tục</div>
+    </div>
+
+    <div class="letter" id="letter">
+        <button class="close-btn" onclick="closeLetter(event)">×</button>
+        <div class="letter-content">
+            <h1>Chúc Mừng Sinh Nhật!</h1>
+            <div class="cake">🎂</div>
+            <p>Chúc bà Mai một ngày sinh nhật thật vui vẻ và ý nghĩa! 🎉🎂</p>
+            <p>Mọi điều tốt đẹp nhất cũng sẽ “ghé thăm” cj thật nhiều những dự định còn dang dở, cho đến những điều nhỏ xíu khiến cj mỉm cười mỗi ngày — tất cả đều dần trở thành hiện thực.</p>
+            <p>Tuổi mới thật nhiều niềm vui, sức khỏe dồi dào, luôn xinh đẹp, hạnh phúc ngập tràn và kiếm được thật nhiều tiền nhé.</p>
+            <p class="emoji-line">🎈 🎁 🎊 ✨ 🎉</p>
+            <div class="signature">Sinh nhật vui vẻ nha! 💝</div>
+        </div>
+    </div>
+
+    <audio id="birthdayMusic" preload="auto">
+        <!-- THAY LINK MP3 CỦA BẠN VÀO ĐÂY -->
+        <source src="./audio/ssstik.io_1767026033852.mp3" type="audio/mpeg">
+        Trình duyệt của bạn không hỗ trợ phát nhạc.
+    </audio>
+
+    <script>
+        let currentStep = 0;
+        let isOpen = false;
+        const audio = document.getElementById('birthdayMusic');
+        let bubbleInterval = null;
+
+        audio.load();
+
+        function nextStep() {
+            if (isOpen) return;
+
+            currentStep++;
+
+            if (currentStep === 1) {
+                document.getElementById('photo1').classList.remove('active');
+                document.getElementById('photo2').classList.add('active');
+
+                audio.play().catch(e => console.log("Không thể phát nhạc:", e));
+
+            } else if (currentStep === 2) {
+                document.getElementById('photo2').classList.remove('active');
+                document.getElementById('photo3').classList.add('active');
+            } else if (currentStep === 3) {
+                openLetter();
+            }
+        }
+
+        function openLetter() {
+            document.getElementById('letter').classList.add('show');
+            document.getElementById('instruction').style.display = 'none';
+
+            createConfetti();
+
+            createBubble();
+            bubbleInterval = setInterval(createBubble, 400);
+
+            isOpen = true;
+        }
+
+        function closeLetter(event) {
+            event.stopPropagation();
+
+            document.getElementById('letter').classList.remove('show');
+
+            if (bubbleInterval) {
+                clearInterval(bubbleInterval);
+                bubbleInterval = null;
+            }
+
+            document.querySelectorAll('.bubble, .confetti').forEach(el => el.remove());
+
+            audio.pause();
+            audio.currentTime = 0;
+
+            currentStep = 0;
+            document.getElementById('photo1').classList.add('active');
+            document.getElementById('photo2').classList.remove('active');
+            document.getElementById('photo3').classList.remove('active');
+
+            setTimeout(() => {
+                document.getElementById('instruction').style.display = 'block';
+                isOpen = false;
+            }, 500);
+        }
+
+        function createBubble() {
+            const colors = [
+                'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+                'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+                'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
+                'linear-gradient(135deg, #fa709a 0%, #fee140 100%)'
+            ];
+
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+
+            const size = Math.random() * 60 + 30;
+            bubble.style.width = size + 'px';
+            bubble.style.height = size + 'px';
+            bubble.style.left = Math.random() * 100 + 'vw';
+            bubble.style.bottom = '-100px';
+            bubble.style.background = colors[Math.floor(Math.random() * colors.length)];
+            bubble.style.setProperty('--drift', Math.random() * 4 - 2);
+            bubble.style.boxShadow = '0 0 20px rgba(255, 255, 255, 0.5), inset 0 0 20px rgba(255, 255, 255, 0.3)';
+
+            document.body.appendChild(bubble);
+
+            setTimeout(() => bubble.remove(), 5000);
+        }
+
+        function createConfetti() {
+            const colors = ['#ffd700', '#ff69b4', '#00ff00', '#00bfff', '#ff4500', '#9370db'];
+            
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.top = '-20px';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 1 + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+        }
+    </script>
+</body>
+</html>
